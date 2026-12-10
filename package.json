@@ -1,0 +1,24 @@
+{
+  "name": "evren-dosyasi",
+  "version": "1.0.0",
+  "description": "Otomatik 3D/motion-graphics kisa video (Shorts/Reels/TikTok) uretim sistemi",
+  "main": "src/render.js",
+  "scripts": {
+    "render": "node src/render.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shnalt26-svg/Video.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/shnalt26-svg/Video/issues"
+  },
+  "homepage": "https://github.com/shnalt26-svg/Video#readme",
+  "dependencies": {
+    "playwright": "^1.40.0",
+    "three": "^0.160.0"
+  }
+}

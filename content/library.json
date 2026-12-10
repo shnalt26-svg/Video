@@ -1,0 +1,113 @@
+{
+  "_comment": "Video konu kuyrugu. Her konu uretildiginde 'produced' alani generate.py tarafindan isaretlenir. Yeni video icin bu dosyaya ayni semada yeni bir konu ekleyin. Sahne 'visual' turleri: starfield, planet, sun, neutronstar, blackhole, galaxy, metal. Narration metinlerinde dogru Turkce karakter (c, g, i, s, o, u + noktali/noktasiz) sart; TTS ve altyazi bunu kullanir.",
+  "defaults": {
+    "fps": 30,
+    "width": 1080,
+    "height": 1920,
+    "accent": "#4da3ff",
+    "accent2": "#ffd166",
+    "brand": "EVREN DOSYASI"
+  },
+  "topics": [
+    {
+      "id": "uzay-bilinmeyen-gercekler-01",
+      "produced": false,
+      "title": "UZAY HAKKINDA BILINMEYEN GERCEKLER",
+      "hook": "Uzayin en akil almaz 7 sirri",
+      "accent": "#4da3ff",
+      "accent2": "#ffd166",
+      "scenes": [
+        {
+          "visual": "starfield",
+          "params": { "warp": true },
+          "headline": "SES YOK",
+          "narration": "Uzayda çığlık atsan kimse duyamaz. Çünkü sesi taşıyacak hava yoktur."
+        },
+        {
+          "visual": "sun",
+          "params": {},
+          "headline": "BİR MİLYON DÜNYA",
+          "narration": "Güneş o kadar büyük ki, içine bir milyondan fazla Dünya sığardı."
+        },
+        {
+          "visual": "planet",
+          "params": { "preset": "venus", "spin": 0.08 },
+          "headline": "GÜN, YILDAN UZUN",
+          "narration": "Venüs o kadar yavaş döner ki, bir günü bir yılından bile uzundur."
+        },
+        {
+          "visual": "metal",
+          "params": {},
+          "headline": "SOĞUK KAYNAK",
+          "narration": "Uzayda iki metal birbirine değince kalıcı olarak kaynar. Buna soğuk kaynak denir."
+        },
+        {
+          "visual": "neutronstar",
+          "params": {},
+          "headline": "BİR MİLYAR TON",
+          "narration": "Bir nötron yıldızının tek bir çay kaşığı, yaklaşık bir milyar ton gelir."
+        },
+        {
+          "visual": "blackhole",
+          "params": {},
+          "headline": "IŞIK BİLE KAÇAMAZ",
+          "narration": "Kara deliklerin çekimi o kadar güçlüdür ki, ışık bile ondan kaçamaz."
+        },
+        {
+          "visual": "galaxy",
+          "params": {},
+          "headline": "SAYISIZ YILDIZ",
+          "narration": "Evrende, Dünya'daki tüm kum tanelerinden daha fazla yıldız var."
+        },
+        {
+          "visual": "galaxy",
+          "params": { "pullback": true },
+          "headline": "TAKİPTE KAL",
+          "cta": true,
+          "narration": "Daha fazla bilinmeyen gerçek için takipte kal!"
+        }
+      ]
+    },
+    {
+      "id": "kara-delikler-02",
+      "produced": false,
+      "title": "KARA DELIKLER HAKKINDA GERCEKLER",
+      "hook": "Kara deliklerin korkutucu sirlari",
+      "accent": "#b388ff",
+      "accent2": "#ff6b6b",
+      "scenes": [
+        {
+          "visual": "blackhole",
+          "params": {},
+          "headline": "ZAMAN DURUR",
+          "narration": "Bir kara deliğe yaklaşırsan, zaman senin için yavaşlar. Dışarıdan bakan biri için ise adeta donup kalırsın."
+        },
+        {
+          "visual": "blackhole",
+          "params": { "spaghetti": true },
+          "headline": "SPAGETTİLEŞME",
+          "narration": "Çekim o kadar şiddetlidir ki, içine düşen her şey ince bir spagetti gibi uzayıp kopar."
+        },
+        {
+          "visual": "neutronstar",
+          "params": {},
+          "headline": "GİZLİ DOĞUM",
+          "narration": "Çoğu kara delik, devasa bir yıldızın ölüp kendi içine çökmesiyle doğar."
+        },
+        {
+          "visual": "galaxy",
+          "params": {},
+          "headline": "MERKEZDEKİ DEV",
+          "narration": "Galaksimizin tam merkezinde, Güneş'in milyonlarca katı ağırlığında dev bir kara delik gizleniyor."
+        },
+        {
+          "visual": "starfield",
+          "params": { "warp": true },
+          "headline": "TAKİPTE KAL",
+          "cta": true,
+          "narration": "Evrenin karanlık sırları için takip etmeyi unutma."
+        }
+      ]
+    }
+  ]
+}

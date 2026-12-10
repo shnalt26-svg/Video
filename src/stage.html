@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Evren Dosyasi</title>
+<style>
+  :root { --accent: #4da3ff; --accent2: #ffd166; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #02030a; }
+  #stage { position: relative; width: 1080px; height: 1920px; }
+  #gl { position: absolute; inset: 0; display: block; }
+  #overlay { position: absolute; inset: 0; pointer-events: none;
+    font-family: "Inter Display", "Inter", "Arial", sans-serif;
+    -webkit-font-smoothing: antialiased; }
+
+  /* ---- vignette & grain ---- */
+  .vignette { position: absolute; inset: 0;
+    background: radial-gradient(130% 90% at 50% 42%, rgba(0,0,0,0) 45%, rgba(0,0,0,0.55) 100%);
+    mix-blend-mode: multiply; }
+  .grain { position: absolute; inset: -50%; opacity: 0.06; pointer-events: none;
+    background-image: url("grain.png"); background-size: 300px 300px; }
+
+  /* ---- top bar ---- */
+  .topbar { position: absolute; top: 70px; left: 56px; right: 56px;
+    display: flex; flex-direction: column; gap: 18px; }
+  .brand { display: flex; align-items: center; gap: 14px;
+    font-weight: 800; font-size: 30px; letter-spacing: 7px; color: #eaf2ff;
+    text-transform: uppercase; opacity: 0.9; text-shadow: 0 2px 20px rgba(0,0,0,0.6); }
+  .brand .dot { width: 16px; height: 16px; border-radius: 50%;
+    background: var(--accent); box-shadow: 0 0 20px var(--accent); }
+  .progress { display: flex; gap: 8px; }
+  .progress .seg { position: relative; flex: 1; height: 6px; border-radius: 6px;
+    background: rgba(255,255,255,0.16); overflow: hidden; }
+  .progress .seg::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0;
+    width: var(--p, 0%); background: linear-gradient(90deg, var(--accent), var(--accent2));
+    box-shadow: 0 0 12px var(--accent); }
+
+  /* ---- headline (kinetic) ---- */
+  .headline-wrap { position: absolute; left: 0; right: 0; top: 300px;
+    display: flex; justify-content: center; }
+  .headline { max-width: 940px; text-align: center; padding: 0 40px;
+    font-weight: 900; font-size: 128px; line-height: 0.95; letter-spacing: 2px;
+    color: #ffffff; text-transform: uppercase; will-change: transform, opacity, filter;
+    text-shadow: 0 0 40px rgba(77,163,255,0.55), 0 10px 40px rgba(0,0,0,0.7);
+    -webkit-text-stroke: 1px rgba(255,255,255,0.15); }
+  .headline.cta { font-size: 104px; color: var(--accent2);
+    text-shadow: 0 0 46px rgba(255,209,102,0.6), 0 10px 40px rgba(0,0,0,0.7); }
+
+  /* ---- caption (altyazi) ---- */
+  .caption-wrap { position: absolute; left: 60px; right: 60px; bottom: 360px;
+    display: flex; justify-content: center; }
+  .caption { max-width: 960px; text-align: center;
+    font-weight: 800; font-size: 56px; line-height: 1.25; color: #ffffff;
+    letter-spacing: 0.3px;
+    padding: 20px 34px; border-radius: 22px;
+    background: rgba(6,10,24,0.62); backdrop-filter: blur(6px);
+    box-shadow: 0 10px 50px rgba(0,0,0,0.5), inset 0 0 0 2px rgba(255,255,255,0.06);
+    text-shadow: 0 3px 16px rgba(0,0,0,0.8); }
+
+  /* ---- flash ---- */
+  .flash { position: absolute; inset: 0; background: #eaf3ff; opacity: 0;
+    mix-blend-mode: screen; }
+</style>
+</head>
+<body>
+  <div id="stage">
+    <canvas id="gl" width="1080" height="1920"></canvas>
+    <div id="overlay"></div>
+  </div>
+  <script src="three.min.js"></script>
+  <script src="engine.js"></script>
+</body>
+</html>
