@@ -7,8 +7,9 @@ BRANCH="claude/bold-albattani-a76ohn"
 
 echo "=== Gunluk video uretimi: $(date -u +%Y-%m-%dT%H:%MZ) ==="
 
-# Bagimliliklar (kuruluysa atlar)
-[ -d node_modules/three ] || npm install --no-audit --no-fund >/dev/null 2>&1
+# Bagimliliklar: render icin three.min.js depoda commit'li, Playwright ortamda global.
+# Sadece Python bagimliliklari (gTTS taze konteynerde kurulu olmayabilir).
+export PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1
 python3 -c "import gtts, numpy" 2>/dev/null || pip install -q -r requirements.txt
 
 # Daldaki son durumu al

@@ -108,6 +108,90 @@
           "narration": "Evrenin karanlık sırları için takip etmeyi unutma."
         }
       ]
+    },
+    {
+      "id": "gunes-sistemi-sirlari-03",
+      "produced": false,
+      "title": "GUNES SISTEMININ SIRLARI",
+      "hook": "Komsularimiz hakkinda sasirtici gercekler",
+      "accent": "#ffd166",
+      "accent2": "#4da3ff",
+      "scenes": [
+        { "visual": "sun", "params": {}, "headline": "DEV MOTOR",
+          "narration": "Güneş, tüm güneş sisteminin kütlesinin yüzde doksan dokuzunu tek başına oluşturur." },
+        { "visual": "planet", "params": { "preset": "mars", "spin": 0.1 }, "headline": "PASLI GEZEGEN",
+          "narration": "Mars kızıl görünür, çünkü yüzeyi tıpkı demir gibi paslanmıştır." },
+        { "visual": "planet", "params": { "preset": "earth", "spin": 0.12 }, "headline": "MÜKEMMEL DENGE",
+          "narration": "Dünya, su sıvı kalabilsin diye Güneş'e tam doğru mesafede döner." },
+        { "visual": "planet", "params": { "preset": "venus", "spin": 0.06 }, "headline": "CEHENNEM",
+          "narration": "Venüs'ün yüzeyi, kurşunu bile eritecek kadar sıcaktır." },
+        { "visual": "galaxy", "params": {}, "headline": "KÜÇÜK NOKTA",
+          "narration": "Tüm bu sistem ise galakside sıradan küçük bir noktadan ibaret." },
+        { "visual": "starfield", "params": { "warp": true }, "headline": "TAKİPTE KAL", "cta": true,
+          "narration": "Daha fazla uzay gerçeği için takipte kal!" }
+      ]
+    },
+    {
+      "id": "evrenin-buyuklugu-04",
+      "produced": false,
+      "title": "EVRENIN BUYUKLUGU",
+      "hook": "Evren tahmininden cok daha buyuk",
+      "accent": "#b388ff",
+      "accent2": "#4da3ff",
+      "scenes": [
+        { "visual": "starfield", "params": { "warp": true }, "headline": "SONSUZLUK",
+          "narration": "Gözlemlenebilir evren, doksan üç milyar ışık yılı genişliğindedir." },
+        { "visual": "galaxy", "params": {}, "headline": "MİLYARLARCA",
+          "narration": "Evrende en az iki trilyon galaksi olduğu düşünülüyor." },
+        { "visual": "sun", "params": {}, "headline": "SIRADAN YILDIZ",
+          "narration": "Güneşimiz, galaksideki yüz milyarlarca yıldızdan yalnızca biri." },
+        { "visual": "blackhole", "params": {}, "headline": "GİZLİ CANAVAR",
+          "narration": "Her büyük galaksinin merkezinde dev bir kara delik gizlenir." },
+        { "visual": "starfield", "params": { "warp": true }, "headline": "TAKİPTE KAL", "cta": true,
+          "narration": "Evreni birlikte keşfetmek için takip et!" }
+      ]
+    },
+    {
+      "id": "yildizlarin-olumu-05",
+      "produced": false,
+      "title": "YILDIZLAR NASIL OLUR",
+      "hook": "Bir yildizin sonu",
+      "accent": "#ff6b6b",
+      "accent2": "#ffd166",
+      "scenes": [
+        { "visual": "sun", "params": {}, "headline": "YAKIT BİTİYOR",
+          "narration": "Yıldızlar, çekirdeklerindeki yakıtı tükettiklerinde ölmeye başlar." },
+        { "visual": "sun", "params": {}, "headline": "KIZIL DEV",
+          "narration": "Güneş gibi yıldızlar önce dev bir kızıl topa dönüşür." },
+        { "visual": "neutronstar", "params": {}, "headline": "SÜPERNOVA",
+          "narration": "Dev yıldızlar ise muhteşem bir patlamayla, yani süpernovayla yok olur." },
+        { "visual": "neutronstar", "params": {}, "headline": "YOĞUN KALINTI",
+          "narration": "Geriye bir çay kaşığı milyar ton gelen nötron yıldızı kalabilir." },
+        { "visual": "blackhole", "params": {}, "headline": "KARANLIK SON",
+          "narration": "En büyük yıldızlar ise bir kara deliğe dönüşerek son bulur." },
+        { "visual": "starfield", "params": { "warp": true }, "headline": "TAKİPTE KAL", "cta": true,
+          "narration": "Evrenin sırları için takipte kal!" }
+      ]
+    },
+    {
+      "id": "mars-gercekleri-06",
+      "produced": false,
+      "title": "MARS HAKKINDA GERCEKLER",
+      "hook": "Kizil gezegenin sirlari",
+      "accent": "#ff8a5a",
+      "accent2": "#4da3ff",
+      "scenes": [
+        { "visual": "planet", "params": { "preset": "mars", "spin": 0.1 }, "headline": "KIZIL DÜNYA",
+          "narration": "Mars, pas rengindeki tozları yüzünden kızıl gezegen olarak bilinir." },
+        { "visual": "planet", "params": { "preset": "mars", "spin": 0.1 }, "headline": "DEV YANARDAĞ",
+          "narration": "Mars'ta güneş sisteminin en büyük yanardağı Olympus Mons bulunur." },
+        { "visual": "planet", "params": { "preset": "mars", "spin": 0.12 }, "headline": "HAFİF ÇEKİM",
+          "narration": "Mars'ta yerçekimi, Dünya'nın yaklaşık üçte biri kadardır." },
+        { "visual": "starfield", "params": {}, "headline": "DONDURUCU GECE",
+          "narration": "Geceleri sıcaklık eksi yüz yirmi dereceye kadar düşebilir." },
+        { "visual": "starfield", "params": { "warp": true }, "headline": "TAKİPTE KAL", "cta": true,
+          "narration": "Kızıl gezegenin sırları için takipte kal!" }
+      ]
     }
   ]
 }
