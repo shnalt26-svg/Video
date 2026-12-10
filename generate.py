@@ -41,8 +41,7 @@ def pick_topic(data, topic_id=None):
     for t in topics:
         if not t.get("produced"):
             return t
-    log("(Tum konular uretilmis; ilk konu tekrar uretiliyor.)")
-    return topics[0]
+    return None  # kuyrukta uretilmemis konu yok
 
 
 def main():
@@ -56,6 +55,9 @@ def main():
     data = json.load(open(LIB, encoding="utf-8"))
     d = data.get("defaults", {})
     topic = pick_topic(data, topic_id)
+    if topic is None:
+        log("Kuyrukta uretilmemis konu yok. (content/library.json'a yeni konu ekleyin)")
+        return None
     tid = topic["id"]
     fps = d.get("fps", 30)
     W, H = d.get("width", 1080), d.get("height", 1920)
@@ -140,7 +142,7 @@ def main():
     mux = ["ffmpeg", "-y", "-framerate", str(fps), "-start_number", "0",
            "-i", os.path.join(frames, "frame_%05d.png"),
            "-i", masterwav,
-           "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
+           "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
            "-af", "loudnorm=I=-14:TP=-1.5:LRA=11",
            "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-shortest", outmp4]
     r = subprocess.run(mux, capture_output=True, text=True)

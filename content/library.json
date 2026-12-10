@@ -11,7 +11,7 @@
   "topics": [
     {
       "id": "uzay-bilinmeyen-gercekler-01",
-      "produced": false,
+      "produced": true,
       "title": "UZAY HAKKINDA BILINMEYEN GERCEKLER",
       "hook": "Uzayin en akil almaz 7 sirri",
       "accent": "#4da3ff",
