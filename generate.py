@@ -101,23 +101,34 @@ def main():
     # 2) Ses tasarimi (tamamen kendi sentezimiz)
     log("  [SES] atmosfer + gecis whoosh + vurgu darbeleri sentezleniyor...")
     N = int(total * SR)
-    master = np.zeros(N, dtype=np.float64)
-    for off, vo in narration_clips:           # seslendirme
-        sd.place(master, vo, off, gain=1.0)
-    amb = sd.ambient(total)                    # uzay atmosferi
-    master[:min(len(amb), N)] += amb[:N] * 0.22
-    for i, s in enumerate(scenes):             # gecis + vurgu
+    # --- seslendirme bus'u (dry) ---
+    voice = np.zeros(N, dtype=np.float64)
+    for off, vo in narration_clips:
+        sd.place(voice, vo, off, gain=1.0)
+    # --- atmosfer + efekt bus'u ---
+    atmos = np.zeros(N, dtype=np.float64)
+    amb = sd.ambient(total)
+    atmos[:min(len(amb), N)] += amb[:N] * 0.30
+    for i, s in enumerate(scenes):
         if i > 0:
-            sd.place(master, sd.whoosh(0.6), s["start"] - 0.28, gain=0.5)
-        sd.place(master, sd.impact(), s["start"] + LEADIN - 0.06, gain=0.55)
-    sd.place(master, sd.sparkle(), 0.0, gain=0.35)   # hook riser
+            sd.place(atmos, sd.whoosh(0.9), s["start"] - 0.45, gain=0.5)   # yumusak gecis
+        sd.place(atmos, sd.impact(), s["start"] + LEADIN - 0.08, gain=0.5)  # derin vurgu
+    sd.place(atmos, sd.sparkle(), 0.0, gain=0.3)                            # hook riser
     for s in scenes:
         if s.get("cta"):
-            sd.place(master, sd.sparkle(), s["start"] + 0.1, gain=0.3)
+            sd.place(atmos, sd.sparkle(), s["start"] + 0.1, gain=0.28)
+    # --- reverb (gizemli + akiskan uzay hissi) ---
+    voice = voice + 0.16 * sd.reverb_wet(voice, dur=1.6, decay=4.5, lp=8)   # ses net, hafif mekan
+    atmos = atmos + 0.55 * sd.reverb_wet(atmos, dur=2.6, decay=2.4, lp=14)  # atmosfer akar/genisler
+    # --- sidechain: ses varken atmosfer hafifce geri cekilir (netlik + akis) ---
+    env = sd._movavg(np.abs(voice), int(0.08 * SR))
+    env = env / (env.max() + 1e-9)
+    duck = 1.0 - 0.30 * env
+    master = voice + atmos * duck
     peak = np.max(np.abs(master)) + 1e-9
     if peak > 0.98:
         master *= 0.98 / peak
-    master = np.tanh(master * 1.05)            # hafif limit
+    master = np.tanh(master * 1.02)            # hafif limit
     masterwav = os.path.join(work, "master.wav")
     sd.write_wav(masterwav, master.astype(np.float32))
 
