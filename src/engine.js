@@ -440,6 +440,14 @@
     if (idx !== lastHeadline) {
       elHeadline.textContent = sc.headline || "";
       elHeadline.classList.toggle("cta", !!sc.cta);
+      // otomatik sigdirma: uzun basliklarda font kucultulur
+      let fs = sc.cta ? 104 : 128;
+      elHeadline.style.fontSize = fs + "px";
+      let guard = 0;
+      while ((elHeadline.scrollWidth > 980 || elHeadline.scrollHeight > 560) && fs > 50 && guard++ < 50) {
+        fs -= 4;
+        elHeadline.style.fontSize = fs + "px";
+      }
       lastHeadline = idx;
     }
     const inA = easeOutBack(clamp01(st / 0.55));
